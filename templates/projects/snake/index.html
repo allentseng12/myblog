@@ -3,29 +3,24 @@
 <head>
 <meta charset="utf-8">
 <title>Snake Game Demo</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='snake/css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='snake/css/style.css') }}?v=2">
 </head>
 
 <body>
 {% include "partials/back_button.html" %}
 <h1>Snake Game Demo</h1>
-<p>Use Arrow Keys to Move</p>
+<p id="hint">Press an Arrow Key to Start</p>
 
 <div class="scoreboard">
 Score: <span id="score">0</span>
 High Score: <span id="highscore">{{ highscore }}</span>
 </div>
 
-<!--<canvas id="game" width="600" height="600"></canvas>-->
-<!-- 修改後 -->
 <canvas id="game" width="600" height="600"
         data-submit-url="{{ url_for('snake.submit_score') }}"></canvas>
 
-<div class="controls">
-<button onclick="restartGame()">Restart</button>
-</div>
-
-<script src="{{ url_for('static', filename='snake/js/snake.js') }}"></script>
+<!-- ?v=2 用來避開瀏覽器快取，之後改 JS 記得遞增 -->
+<script src="{{ url_for('static', filename='snake/js/snake.js') }}?v=2"></script>
 
 </body>
 </html>

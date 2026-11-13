@@ -1,21 +1,64 @@
+/* --ui-h：canvas 以外所有內容（返回按鈕、標題、提示、計分板、上下邊距）的總高度估計值。
+   如果返回按鈕比較高、或 canvas 下緣還是被切到，就把這個數字加大。 */
+:root {
+    --ui-h: 160px;
+    --pad: 8px;
+}
+
+html {
+    height: 100%;
+}
+
 body {
+    box-sizing: border-box;
+    height: 100vh;               /* 舊瀏覽器備援 */
+    height: 100dvh;              /* 手機瀏覽器的實際可視高度 */
+    margin: 0;
+    padding: var(--pad);
+    overflow: hidden;            /* 整頁不捲動，避免畫面被推走 */
     text-align: center;
     font-family: Arial;
     background: #111;
     color: white;
 }
 
-canvas {
-    background: black;
-    border: 3px solid white;
+h1 {
+    font-size: 24px;
+    margin: 4px 0;
+}
+
+#hint {
+    margin: 0 0 4px;
+    font-size: 15px;
 }
 
 .scoreboard {
-    margin: 10px;
-    font-size: 20px;
+    margin: 4px;
+    font-size: 18px;
+}
+
+canvas {
+    display: block;              /* 去掉 inline 造成的底部空隙 */
+    box-sizing: border-box;      /* 邊框算在寬高之內 */
+    margin: 0 auto;
+    aspect-ratio: 1 / 1;         /* 保持正方形，格子不變形 */
+    height: auto;
+    /* 取三者最小值：600px、視窗寬度、剩餘高度；最小保留 200px */
+    width: max(200px, min(600px, calc(100vw - 2 * var(--pad)), calc(100vh - var(--ui-h))));
+    width: max(200px, min(600px, calc(100vw - 2 * var(--pad)), calc(100dvh - var(--ui-h))));
+    background: black;
+    border: 3px solid white;
 }
 
 button {
     padding: 8px 16px;
     font-size: 16px;
+}
+
+/* 視窗非常矮時（例如手機橫放），放棄鎖定，改回可以捲動 */
+@media (max-height: 360px) {
+    body {
+        height: auto;
+        overflow: auto;
+    }
 }
