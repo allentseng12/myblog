@@ -82,6 +82,17 @@
               ></textarea>
               <label for="message">Message</label>
             </div>
+            <!-- Honeypot：真人看不到，機器人常會填，填了就丟棄 -->
+            <div style="position: absolute; left: -9999px" aria-hidden="true">
+              <label for="website">Website</label>
+              <input
+                id="website"
+                name="website"
+                type="text"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
             <br />
             <button
               class="btn btn-primary text-uppercase"
