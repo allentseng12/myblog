@@ -9,6 +9,7 @@ import requests
 from projects.snake.routes import snake_bp
 from projects.flashcard.routes import flashcard_bp
 from projects.flight.routes import flight_bp
+from projects.chatbot.routes import chatbot_bp
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO)
@@ -17,6 +18,7 @@ app = Flask(__name__)
 app.register_blueprint(snake_bp)
 app.register_blueprint(flashcard_bp)
 app.register_blueprint(flight_bp)
+app.register_blueprint(chatbot_bp)
 
 # Contact 表單寫入的 Sheety 端點與 Bearer token，一律從 .env 讀取（repo 為 public）
 SHEETY_CONTACT_ENDPOINT = os.environ.get("sheety_contact_endpoint")

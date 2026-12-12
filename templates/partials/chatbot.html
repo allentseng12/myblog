@@ -1,0 +1,31 @@
+{# 聊天機器人元件。放在共用 layout 的 </body> 前，只要 include 一次：
+     {% include "partials/chatbot.html" %}
+   頁面（home / about / contact）會依 request.endpoint 自動判斷，
+   需要時可以用 {% with chatbot_page="about" %}…{% endwith %} 覆寫。 #}
+{% set _mbc_page = chatbot_page or {"get_all_posts": "home", "about": "about", "contact": "contact"}.get(request.endpoint, "home") %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+
+<div class="mbc" id="mbc-root" data-page="{{ _mbc_page }}" data-endpoint="{{ url_for('chatbot.chat') }}">
+  <button type="button" class="mbc-launcher" aria-expanded="false" aria-controls="mbc-panel">
+    問問網站小助理
+  </button>
+
+  <section class="mbc-panel" id="mbc-panel" role="dialog" aria-labelledby="mbc-title" hidden>
+    <header class="mbc-header">
+      <h2 class="mbc-title" id="mbc-title">網站小助理</h2>
+      <button type="button" class="mbc-close" aria-label="關閉聊天視窗">&times;</button>
+    </header>
+    <p class="mbc-note">示範版：回答只來自作者提供的簡介資料。</p>
+
+    <div class="mbc-log" role="log" aria-live="polite"></div>
+    <div class="mbc-suggestions"></div>
+
+    <form class="mbc-form" autocomplete="off">
+      <label class="mbc-sr" for="mbc-input">輸入訊息</label>
+      <input id="mbc-input" class="mbc-input" type="text" maxlength="300" placeholder="輸入想問的問題" required>
+      <button type="submit" class="mbc-send">送出</button>
+    </form>
+  </section>
+</div>
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}" defer></script>
